@@ -1,4 +1,4 @@
-import './assets/main.css';
+// TODO: Lägg in CSS
 
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
