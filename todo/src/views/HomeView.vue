@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import SingleToDo from './SingleToDo.vue';
 
 const toDos = ref<string[]>([]);
 
@@ -13,11 +14,9 @@ function addToDo() {
 <template>
   <main>
     <div>
-      <ul v-if="toDos.length > 0">
-        <li v-for="(toDo, index) in toDos" :key="index">
-          {{ toDo }}
-        </li>
-      </ul>
+      <div v-if="toDos.length > 0" v-for="(toDo, index) in toDos" :key="index">
+        <SingleToDo :toDoText="toDo" />
+      </div>
       <p v-if="toDos.length === 0">You are finished with all your tasks!</p>
     </div>
 
