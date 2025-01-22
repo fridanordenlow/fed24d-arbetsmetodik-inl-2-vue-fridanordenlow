@@ -7,7 +7,10 @@ const toDos = ref<string[]>([]);
 const toDoName = ref('');
 
 function addToDo() {
-  toDos.value.push(toDoName.value);
+  if (toDoName.value.trim()) { // Check that input is not empty
+    toDos.value.push(toDoName.value);
+    toDoName.value = ''; // Empty input after task is added
+  }
 }
 </script>
 
