@@ -3,5 +3,9 @@
 @tailwind utilities;
 
 body {
-  @apply bg-slate-800 text-white;
+  @apply bg-slate-800 m-20 text-white;
+}
+
+input {
+  @apply bg-white text-black p-1 mr-4 rounded;
 }
