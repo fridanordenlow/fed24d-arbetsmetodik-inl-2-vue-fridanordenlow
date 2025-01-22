@@ -1,16 +1,30 @@
 <script setup lang="ts">
-defineProps({
+import { ref } from 'vue';
+
+const props = defineProps({
     toDoText: { type: String, required: true },
     complete: { type: Boolean, default: false },
 });
+
+const isDone = ref(props.complete);
+
+function toggleCompleteState() {
+    isDone.value = !isDone.value;
+}
 </script>
 
 <template>
-    <div :class="{ completed: complete }">{{ toDoText }}</div>
+    <div class="grid grid-cols-2 gap-2">
+      <div :class="{ completed: isDone }" >{{ toDoText }}</div>
+      <button @click="toggleCompleteState">
+        <span v-if="isDone">Uncheck as done</span>
+        <span v-if="!isDone">Check as done</span>
+      </button>
+    </div>
 </template>
 
 <style scoped>
   .completed {
-    text-decoration: line-through;
+    @apply line-through;
   }
 </style>
