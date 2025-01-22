@@ -1,14 +1,19 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import SingleToDo from './SingleToDo.vue';
+import { useToDosStore } from '..//stores/todos.ts';
+import { storeToRefs } from 'pinia';
 
-const toDos = ref<string[]>([]);
+const toDoStore = useToDosStore();
+// const toDos = ref<string[]>([]);
+const { toDos } = storeToRefs(toDoStore);
 
 const toDoName = ref('');
 
 function addToDo() {
   if (toDoName.value.trim()) { // Check that input is not empty
-    toDos.value.push(toDoName.value);
+    toDoStore.addNewToDo(toDoName.value, false);
+    // toDos.value.push(toDoName.value);
     toDoName.value = ''; // Empty input after task is added
   }
 }
@@ -18,7 +23,7 @@ function addToDo() {
   <main>
     <div>
       <div v-if="toDos.length > 0" v-for="(toDo, index) in toDos" :key="index">
-        <SingleToDo :toDoText="toDo" />
+        <SingleToDo :toDoText="toDo.text" :complete="toDo.complete"/>
       </div>
       <p v-if="toDos.length === 0">You are finished with all your tasks!</p>
     </div>
