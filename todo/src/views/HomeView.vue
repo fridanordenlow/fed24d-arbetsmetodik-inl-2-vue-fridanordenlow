@@ -23,7 +23,7 @@ function addToDo() {
   <main>
     <div>
       <div v-if="toDos.length > 0" v-for="(toDo, index) in toDos" :key="index">
-        <SingleToDo :toDoText="toDo.text" :complete="toDo.complete"/>
+        <SingleToDo :toDoText="toDo.text" :complete="toDo.complete" :id="toDo.id" />
       </div>
       <p v-if="toDos.length === 0">You are finished with all your tasks!</p>
     </div>

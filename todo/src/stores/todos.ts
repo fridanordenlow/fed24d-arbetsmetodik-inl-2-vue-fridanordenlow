@@ -2,11 +2,13 @@ import { ref, onMounted } from 'vue';
 import { defineStore, acceptHMRUpdate } from 'pinia';
 
 interface IToDo {
+  id: number;
   text: string;
   complete: boolean;
 }
 
 const DEBUGGING = import.meta.env.DEV;
+const nextId = ref(0);
 
 export const useToDosStore = defineStore('todos', () => {
   const toDos = ref<IToDo[]>([]);
@@ -23,6 +25,8 @@ export const useToDosStore = defineStore('todos', () => {
 
     // Convert from text format to object
     toDos.value = JSON.parse(savedToDos);
+
+    nextId.value = Math.max(...toDos.value.map(todo => todo.id));
 
     if (DEBUGGING) {
       console.log('Following values are stored in localStorage');
@@ -41,16 +45,26 @@ export const useToDosStore = defineStore('todos', () => {
   }
 
   function addNewToDo(text: string, complete: boolean): void {
-    toDos.value.push({ text, complete });
+    nextId.value += 1;
+
+    toDos.value.push({ text, complete, id: nextId.value });
 
     saveToDosToLocalStorage();
+  }
+
+  function toggleToDoState(id: number, isComplete: boolean): void {
+    const item = toDos.value.find(todo => todo.id === id);
+    if (item) {
+      item.complete = isComplete;
+      saveToDosToLocalStorage();
+    }
   }
 
   onMounted(() => {
     getToDosFromLocalStorage();
   });
 
-  return { toDos, addNewToDo };
+  return { toDos, addNewToDo, toggleToDoState };
 });
 
 if (import.meta.hot) {

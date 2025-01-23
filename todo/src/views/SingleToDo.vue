@@ -1,16 +1,22 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useToDosStore } from '..//stores/todos.ts';
 
 const props = defineProps({
+    id: { type: Number, required: true },
     toDoText: { type: String, required: true },
     complete: { type: Boolean, default: false },
 });
+
+const toDoStore = useToDosStore();
 
 const isDone = ref(props.complete);
 
 function toggleCompleteState() {
     isDone.value = !isDone.value;
 }
+
+toDoStore.toggleToDoState(props.id, isDone.value);
 </script>
 
 <template>
