@@ -8,12 +8,19 @@ const props = defineProps({
     complete: { type: Boolean, default: false },
 });
 
+const emit = defineEmits(['taskCompleted']);
+
 const toDoStore = useToDosStore();
 
 const isDone = ref(props.complete);
 
+// Byt namn till toddleCompletedState
 function toggleCompleteState() {
     isDone.value = !isDone.value;
+
+    if (isDone.value) {
+      emit('taskCompleted');
+    }
 
     toDoStore.toggleToDoState(props.id, isDone.value);
 }
