@@ -14,9 +14,10 @@ const isDone = ref(props.complete);
 
 function toggleCompleteState() {
     isDone.value = !isDone.value;
+
+    toDoStore.toggleToDoState(props.id, isDone.value);
 }
 
-toDoStore.toggleToDoState(props.id, isDone.value);
 </script>
 
 <template>
