@@ -52,6 +52,18 @@ export const useToDosStore = defineStore('todos', () => {
     saveToDosToLocalStorage();
   }
 
+  function deleteToDo(id: number): void {
+    // Find index for todo with matching id
+    const index = toDos.value.findIndex(todo => todo.id === id);
+
+    if (index !== -1) {
+      // Remove todo from array, 1 = number of elemets to remove from array
+      toDos.value.splice(index, 1);
+      // Update localStorage
+      saveToDosToLocalStorage();
+    }
+  }
+
   function toggleToDoState(id: number, isComplete: boolean): void {
     const item = toDos.value.find(todo => todo.id === id);
     if (item) {
@@ -64,7 +76,7 @@ export const useToDosStore = defineStore('todos', () => {
     getToDosFromLocalStorage();
   });
 
-  return { toDos, addNewToDo, toggleToDoState };
+  return { toDos, addNewToDo, deleteToDo, toggleToDoState };
 });
 
 if (import.meta.hot) {
