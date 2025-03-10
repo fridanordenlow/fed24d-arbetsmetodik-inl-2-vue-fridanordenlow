@@ -32,7 +32,6 @@ function deleteToDo() {
 </script>
 
 <template>
-  <h2>Your tasks:</h2>
     <div class="todo-container">
       <div :class="{ completed: isDone }" class="todo-item">- {{ toDoText }}</div>
       <button @click="toggleCompleteState" class="toggle-btn">
@@ -49,14 +48,15 @@ function deleteToDo() {
 }
 
 .todo-item {
-  @apply flex items-center justify-between gap-4 bg-gray-800 p-3 rounded-md shadow-md;
+  @apply flex items-center justify-between gap-4;
 }
 
 .toggle-btn,
 .delete-btn {
   @apply px-3 py-1 text-sm bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300;
-  max-width: 100px;
+  max-width: 150px;
   width: 100%;
+  height: 35px;
   overflow: hidden;
   text-overflow: ellipsis;
 }

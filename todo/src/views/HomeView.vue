@@ -32,6 +32,8 @@ function clearMessage() {
 <template>
   <main>
     <div> <!-- + class="my-8" ? -->
+      <input type="text" v-model="toDoName" @keyup.enter="addToDo" />
+      <button @click="addToDo">Add task</button>
 
       <p v-if="showCompletedMessage">Well done, you finished one of your tasks!</p>
 
@@ -42,8 +44,5 @@ function clearMessage() {
       <p v-if="toDos.length === 0">You are finished with all your tasks!</p>
 
     </div>
-
-    <input type="text" v-model="toDoName" @keyup.enter="addToDo" />
-    <button @click="addToDo">Add task</button>
   </main>
 </template>
